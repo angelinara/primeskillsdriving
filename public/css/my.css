@@ -373,6 +373,15 @@ button[onclick]:hover {
   margin-bottom: 0.75rem;
 }
 
+/* Updates card: blog titles fade between each other */
+.updates-text {
+  transition: opacity 0.3s ease;
+}
+
+.updates-text.is-changing {
+  opacity: 0;
+}
+
 
 /* === Quick Nav Section === */
 .quick-nav {
@@ -1464,6 +1473,7 @@ textarea {
   color: #1a1a1a;
 }
 
+
 .blog-card p {
   font-size: 0.95rem;
   color: #4b5563;
@@ -1722,6 +1732,36 @@ textarea {
   color: #6b7280;
   text-decoration: line-through;
   text-decoration-color: #9ca3af;
+}
+
+/* Tip panes sit side by side on wider screens and stack on phones */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.tips-grid .checklist-group {
+  margin-bottom: 0;
+}
+
+/* Tip lists in blog posts (same cards as the checklist, without ticks) */
+.tips {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tips li {
+  padding: 0.85rem 1rem;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: #374151;
+}
+
+.tips strong {
+  color: #1a1a1a;
 }
 
 .checklist-cta {
