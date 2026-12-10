@@ -360,10 +360,13 @@
         </a>
 
         <!-- Updates -->
-        <a href="prices.html" class="banner-card">
-          <span class="wcu-icon">&#x1F4E3;</span>
+        <!-- Cycles through the blog posts listed in the script at the bottom -->
+        <a href="winter-driving-tips.html" class="banner-card" id="updatesCard">
+          <span class="wcu-icon updates-text" id="updatesIcon">&#10052;&#65039;</span>
           <h2>Updates</h2>
-          <p>Cars now available to hire for your driving test</p>
+          <p class="updates-text" id="updatesText">
+            Winter driving tips for learners
+          </p>
         </a>
       </div>
     </section>
@@ -588,6 +591,46 @@
         });
     </script>
     <script src="js/main.js"></script>
+    <script>
+      // Updates card: loop through the blog post titles, newest first.
+      // Add each new post to the top of this list.
+      (function () {
+        const posts = [
+          { icon: "❄️", title: "Winter driving tips for learners", href: "winter-driving-tips.html" },
+          { icon: "✅", title: "Driving test checklist", href: "driving-test-checklist.html" },
+        ];
+        const card = document.getElementById("updatesCard");
+        const icon = document.getElementById("updatesIcon");
+        const text = document.getElementById("updatesText");
+        if (
+          posts.length < 2 ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          return;
+        }
+
+        let i = 0;
+        let paused = false;
+        ["mouseenter", "focusin"].forEach((e) =>
+          card.addEventListener(e, () => (paused = true))
+        );
+        ["mouseleave", "focusout"].forEach((e) =>
+          card.addEventListener(e, () => (paused = false))
+        );
+
+        setInterval(() => {
+          if (paused) return;
+          i = (i + 1) % posts.length;
+          [icon, text].forEach((el) => el.classList.add("is-changing"));
+          setTimeout(() => {
+            icon.textContent = posts[i].icon;
+            text.textContent = posts[i].title;
+            card.href = posts[i].href;
+            [icon, text].forEach((el) => el.classList.remove("is-changing"));
+          }, 300);
+        }, 4000);
+      })();
+    </script>
     <!-- Cloudflare Web Analytics -->
     <script
       type="module"
