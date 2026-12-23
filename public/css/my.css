@@ -1261,6 +1261,27 @@ textarea {
   color: var(--whatsapp-green-hover);
 }
 
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  padding: 0.5rem;
+  color: #6b7280;
+}
+
+.footer-social .social-instagram:hover {
+  color: #c13584;
+}
+
+.footer-social .social-facebook:hover {
+  color: #1877f2;
+}
+
 .footer p {
   color: #9ca3af;
   font-size: 0.8rem;
