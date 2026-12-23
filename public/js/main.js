@@ -36,3 +36,23 @@ function showOtherLocation() {
     }
   });
 })();
+
+// Copyright year (lives in footer.html, which is fetched separately; scripts
+// inside fetched HTML don't run, so fill it in here once the footer arrives)
+(function () {
+  const footer = document.getElementById("footer");
+  if (!footer) return;
+
+  const setYear = () => {
+    const year = document.getElementById("year");
+    if (!year) return false;
+    year.textContent = new Date().getFullYear();
+    return true;
+  };
+
+  if (setYear()) return;
+  const observer = new MutationObserver(() => {
+    if (setYear()) observer.disconnect();
+  });
+  observer.observe(footer, { childList: true });
+})();
