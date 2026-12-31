@@ -722,53 +722,81 @@ blockquote footer {
   grid-template-columns: minmax(210px, 280px);
 }
 
+/* Same white card as the rest of the site, with a hint of colour per section */
 .price-package {
-  display: grid;
-  gap: 0.45rem;
-  align-content: start;
-  min-height: 148px;
-  padding: 1.1rem 1.15rem;
+  --tint: #eff6ff;
+  --ink: #1d4ed8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid #e5e7eb;
-  border-radius: 12px;
+  border-radius: 10px;
   background-color: #fff;
-  font-size: 0.95rem;
   color: #374151;
   line-height: 1.5;
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+
+.price-packages-green .price-package {
+  --tint: #f0fdf4;
+  --ink: #166534;
 }
 
 .price-package-name {
-  font-weight: 600;
-  font-size: 1rem;
-  color: #111827;
-}
-
-.price-tiers {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.4rem;
-  margin-top: auto;
+  padding: 0.7rem 1.15rem;
+  background-color: var(--tint);
+  border-bottom: 1px solid #e5e7eb;
+  color: #1a1a1a;
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
 .price-tier {
   display: flex;
-  align-items: baseline;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
 }
 
 .price-tier-hours {
-  color: #6b7280;
-  font-size: 0.9rem;
-  min-width: 5.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.price-save {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--tint);
+  color: var(--ink);
+  font-size: 0.75rem;
 }
 
 .price-tier-amount {
-  color: #1d4ed8;
+  color: var(--ink);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.price-was {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+/* Read out by screen readers, not shown on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .price-note {
@@ -1308,11 +1336,6 @@ textarea {
     border: none;
     padding-left: 1rem;
   }
-
-  .price-package {
-    min-height: auto;
-    padding: 1rem;
-  }
 }
 
 .middle ol {
@@ -1826,6 +1849,46 @@ textarea {
 
   .checklist-group {
     break-inside: avoid;
+  }
+}
+
+/* === Sale banner (header.html) === */
+.promo-banner {
+  padding: 0.6rem 3rem;
+  background-color: #dbe7ff;
+  border-bottom: 1px solid #c7d7fe;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.promo-text {
+  margin: 0;
+}
+
+.promo-cta {
+  margin-left: 0.35rem;
+  color: #1e3a8a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.promo-cta:hover {
+  color: #1e3a8a;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .promo-banner {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media print {
+  .promo-banner {
+    display: none;
   }
 }
 
