@@ -1841,6 +1841,11 @@ textarea {
   z-index: 2;
 }
 
+/* js/main.js removes .ny-hero once the scene has ended */
+.main:not(.ny-hero) .ny-scene {
+  display: none;
+}
+
 .ny-scene {
   position: absolute;
   left: 50%;

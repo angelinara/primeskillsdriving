@@ -14,6 +14,15 @@ function showOtherLocation() {
   }
 }
 
+// New Year scene on the home page
+(function () {
+  const SCENE_ENDS = new Date(2027, 1, 1); // hidden from 1 Feb 2027, local time
+
+  if (new Date() >= SCENE_ENDS) {
+    document.querySelector(".ny-hero")?.classList.remove("ny-hero");
+  }
+})();
+
 // Copyright year (lives in footer.html, which is fetched separately; scripts
 // inside fetched HTML don't run, so fill it in here once the footer arrives)
 (function () {
