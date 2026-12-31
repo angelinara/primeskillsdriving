@@ -40,6 +40,15 @@ img {
   display: block;
 }
 
+/* Emoji artwork, sized to the surrounding text like a normal emoji */
+.emoji {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  max-width: none;
+  vertical-align: -0.15em;
+}
+
 a {
   color: #1d4ed8;
   text-decoration: none;
@@ -434,7 +443,7 @@ button[onclick]:hover {
 }
 
 .quick-nav-card .qn-icon {
-  font-size: 2rem;
+  font-size: 1.75rem;
   line-height: 1;
 }
 
@@ -1502,7 +1511,7 @@ textarea {
 }
 
 .blog-card-icon {
-  font-size: 2rem;
+  font-size: 1.75rem;
   line-height: 1;
 }
 
