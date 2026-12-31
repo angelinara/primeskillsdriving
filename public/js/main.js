@@ -42,3 +42,36 @@ function showOtherLocation() {
   });
   observer.observe(footer, { childList: true });
 })();
+
+// Google Ads enquiries: ad clicks arrive with an ID in the address. Pass a plain
+// marker along our own links (no cookies or storage) and add it to the contact
+// form, so the enquiry email says the visitor came from an ad.
+(function () {
+  const params = new window.URL(location.href).searchParams;
+  const fromAd =
+    params.get("from") === "google-ads" ||
+    ["gclid", "gbraid", "wbraid"].some((id) => params.has(id));
+  if (!fromAd) return;
+
+  const form = document.querySelector(".contact-us form");
+  if (form) {
+    const field = document.createElement("input");
+    field.type = "hidden";
+    field.name = "cameFrom";
+    field.value = "Google Ads";
+    form.append(field);
+  }
+
+  const markLink = (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const url = new window.URL(link.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname) {
+      return;
+    }
+    url.searchParams.set("from", "google-ads");
+    link.href = url.href;
+  };
+  document.addEventListener("click", markLink, true);
+  document.addEventListener("auxclick", markLink, true); // middle-click
+})();
